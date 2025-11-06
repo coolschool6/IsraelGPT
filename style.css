@@ -1,0 +1,208 @@
+/* Variables for easy color changes */
+:root {
+    --bg-dark: #202123; /* Main Dark Background */
+    --container-dark: #343541; /* Chat Window Background */
+    --text-light: #ECECF1; /* Primary Text Color */
+    --bot-bubble: #444654; /* Bot Message Background */
+    --user-bubble: #3F9A7D; /* User Message Background (a friendly green) */
+    --input-dark: #40414F; /* Input field background */
+}
+
+/* Apply a subtle dark gradient background */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* --- NEW GRADIENT BACKGROUND --- */
+    background: linear-gradient(135deg, #17181A 0%, #202123 100%); 
+    /* --- END NEW --- */
+    color: var(--text-light);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* The main chat container, centered and sized */
+.chat-container {
+    width: 100%;
+    max-width: 800px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--container-dark);
+    /* --- NEW BOX SHADOW: deeper and more subtle --- */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); 
+    /* --- END NEW --- */
+    border-radius: 8px; /* For a slightly softer look */
+}
+
+/* Header styling */
+.chat-header {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid var(--bot-bubble);
+    flex-shrink: 0; /* Prevents header from shrinking */
+}
+
+.chat-header h1 {
+    margin: 0;
+    font-size: 1.8em; /* Slightly larger */
+    letter-spacing: 1px;
+    /* --- NEW: Subtle Text Glow/Shadow --- */
+    text-shadow: 0 0 5px rgba(236, 236, 241, 0.5), 0 0 10px rgba(236, 236, 241, 0.2);
+    /* --- END NEW --- */
+}
+
+/* The scrollable conversation area */
+.chat-history {
+    flex-grow: 1; /* Takes up all available space */
+    overflow-y: auto; /* This makes the conversation scroll */
+    padding: 20px;
+    padding-bottom: 100px; /* Space for the input footer */
+    scroll-behavior: smooth;
+}
+
+/* Input area fixed at the bottom */
+.chat-input {
+    display: flex;
+    padding: 15px 20px;
+    background-color: var(--container-dark);
+    border-top: 1px solid var(--bot-bubble);
+    flex-shrink: 0;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    box-sizing: border-box; /* Includes padding in the width */
+}
+
+/* Text input styling */
+#user-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--input-dark);
+    color: var(--text-light);
+    font-size: 1em;
+    margin-right: 10px;
+    outline: none;
+    resize: none; /* Prevents resizing of text area, which we aren't using */
+}
+
+/* Send button styling */
+#send-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: #55577e; /* A slightly lighter shade of dark */
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#send-button:hover {
+    background-color: #6a6c94;
+}
+
+/* General message container */
+.message {
+    margin-bottom: 25px; /* Give more space between messages */
+    display: flex;
+    max-width: 90%; /* Increase max width slightly */
+}
+
+/* Style for the actual message text box */
+.message p {
+    padding: 12px 18px; /* Slightly larger padding */
+    border-radius: 18px;
+    margin: 0;
+    line-height: 1.5;
+    align-self: flex-start; /* Ensure the text aligns with the avatar */
+}
+
+/* --- New: Avatars for User and Bot --- */
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px; /* Square with slight rounding */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-light);
+    flex-shrink: 0; /* Prevents the avatar from shrinking */
+}
+
+/* Bot Avatar Style */
+.bot-message .avatar {
+    background-color: #2b303b; /* Darker than container */
+    margin-right: 15px;
+}
+
+/* User Avatar Style */
+.user-message .avatar {
+    background-color: var(--user-bubble); /* Use the user bubble color */
+    margin-left: 15px;
+    order: 2; /* Move avatar to the right of the text */
+}
+
+/* Bot messages (on the left) */
+.bot-message {
+    justify-content: flex-start;
+}
+
+.bot-message p {
+    background-color: var(--bot-bubble);
+    border-top-left-radius: 4px; /* Makes the top-left corner sharper like ChatGPT */
+}
+
+/* User messages (on the right) */
+.user-message {
+    justify-content: flex-end;
+    margin-left: auto; /* Pushes the message to the far right */
+}
+
+.user-message p {
+    background-color: var(--user-bubble);
+    border-top-right-radius: 4px; /* Makes the top-right corner sharper */
+    order: 1; /* Pushes user message to the left of the avatar */
+}
+
+/* --- New: Scrollbar Styling for Webkit Browsers (Chrome, Safari, Edge) --- */
+.chat-history::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-history::-webkit-scrollbar-track {
+    background: var(--container-dark);
+}
+
+.chat-history::-webkit-scrollbar-thumb {
+    background: #55577e; /* Matches your send button hover color */
+    border-radius: 4px;
+}
+
+.chat-history::-webkit-scrollbar-thumb:hover {
+    background: #6a6c94;
+}
+
+/* --- New: Mobile Responsiveness --- */
+@media (max-width: 800px) {
+    body {
+        /* Remove centering margins and align items */
+        align-items: flex-start;
+    }
+    .chat-container {
+        /* Force the container to take up the whole view */
+        height: 100vh;
+        border-radius: 0; /* Remove rounded corners on full screen */
+        max-width: 100%;
+    }
+    .chat-input {
+        /* Add a little more padding to the sides on mobile */
+        padding: 10px;
+    }
+}
